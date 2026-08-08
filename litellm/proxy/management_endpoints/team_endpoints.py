@@ -1868,7 +1868,7 @@ async def update_team(
             )
 
         # Verify caller has access to manage this team
-        team_for_auth = LiteLLM_TeamTable.model_validate(existing_team_row.model_dump())
+        team_for_auth: Final = LiteLLM_TeamTable.model_validate(existing_team_row.model_dump())
         await _verify_team_access(
             team_obj=team_for_auth,
             user_api_key_dict=user_api_key_dict,
